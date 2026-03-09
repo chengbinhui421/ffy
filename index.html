@@ -1,0 +1,831 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>醉美汾阳 - 非遗传习</title>
+    <style>
+        /* 全局基础样式：贴合参考模版视觉 */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "宋体", SimSun, "微软雅黑", Microsoft YaHei, Arial, sans-serif;
+            font-size: 14px;
+            line-height: 1.4;
+        }
+
+        body {
+            background: #f0f8ff;
+            color: #333333;
+        }
+
+        /* 整体容器：匹配模版宽度和布局 */
+        .container {
+            width: 720px;
+            margin: 0 auto;
+            border: none;
+            box-shadow: none;
+            overflow: hidden;
+            background: transparent;
+        }
+
+        /* 顶部导航栏：贴合模版样式 */
+        .header {
+            background: #00008b;
+            color: #ffffff;
+            padding: 8px 15px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            width: 100%;
+        }
+
+        .logo-text {
+            font-size: 18px;
+            font-weight: bold;
+            letter-spacing: 1px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 20px;
+        }
+
+        .nav-links a {
+            color: #ffffff;
+            text-decoration: none;
+            font-size: 15px;
+            padding: 3px 8px;
+            border-radius: 4px;
+            transition: all 0.3s ease;
+        }
+
+        .nav-links a:hover {
+            background: #191970;
+            color: #ffffff;
+        }
+
+        /* HERO区域：第一张背景图（汾酒城夜景） */
+        .hero-area {
+            position: relative;
+            height: 200px;
+            background: url("HF.jpg"); /* 对应第一张汾酒城夜景图 */
+            background-size: cover;
+            background-position: center;
+        }
+
+        .hero-text-wrap {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            text-align: center;
+            color: #ffffff;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.8);
+            width: 100%;
+            padding: 0 20px;
+        }
+
+        .hero-top-text {
+            font-size: 16px;
+            margin-bottom: 10px;
+        }
+
+        .hero-main-text {
+            font-size: 20px;
+            margin-bottom: 12px;
+            font-weight: bold;
+            letter-spacing: 2px;
+        }
+
+        .hero-sub-text {
+            font-size: 14px;
+            margin-bottom: 8px;
+        }
+
+        .hero-tag-text {
+            font-size: 15px;
+            font-weight: 500;
+        }
+
+        /* 热门工坊板块：无背景，贴合模版 */
+        .workshop-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 0;
+            background: rgba(255,255,255,0.8);
+        }
+
+        .workshop-table td {
+            border: 1px solid #b0c4de;
+            padding: 10px 5px;
+            text-align: center;
+        }
+
+        .table-title-cell {
+            background: #b0e0e6;
+            font-weight: bold;
+            font-size: 16px;
+            cursor: pointer;
+            color: #00008b;
+            transition: background 0.3s ease;
+        }
+
+        .table-title-cell:hover {
+            background: #99d6e8;
+        }
+
+        .price-text {
+            color: #ff0000;
+            font-weight: bold;
+            font-size: 15px;
+        }
+
+        /* 封坛认养板块：第二张背景图（汾酒城全景） */
+        .adopt-section {
+            position: relative;
+        }
+        .adopt-bg {
+            background: url("ZJ.jpg"); /* 对应第二张汾酒城全景图 */
+            background-size: cover;
+            background-position: center;
+            padding: 10px 0;
+        }
+        .adopt-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 0 auto;
+            background: rgba(255,255,255,0.7);
+        }
+
+        .adopt-table td {
+            border: 1px solid #b0c4de;
+            padding: 10px 5px;
+            text-align: center;
+            color: #333;
+            text-shadow: none;
+        }
+
+        /* 非遗故事板块：第三张背景图（汾酒城楼） */
+        .story-section {
+            position: relative;
+        }
+        .story-bg {
+            background: url("XM.jpg"); /* 对应第三张汾酒城楼图 */
+            background-size: cover;
+            background-position: center;
+            padding: 10px 0;
+        }
+        .story-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 0 auto;
+            background: rgba(255,255,255,0.7);
+        }
+
+        .story-table td {
+            border: 1px solid #b0c4de;
+            padding: 10px 5px;
+            text-align: center;
+        }
+
+        .story-content-wrap {
+            display: flex;
+            justify-content: space-around;
+            padding: 15px 0;
+            gap: 15px;
+        }
+
+        .story-item {
+            width: 45%;
+            transition: transform 0.3s ease;
+        }
+
+        .story-item:hover {
+            transform: translateY(-3px);
+        }
+
+        /* 核心修改：加长故事图片高度（从90px→150px） */
+        .story-img {
+            width: 100%;
+            height: 150px; /* 调整后的高度，视觉更协调 */
+            object-fit: cover; /* 保持图片比例，不拉伸变形 */
+            border-radius: 4px;
+            margin-bottom: 8px;
+            border: 1px solid #b0c4de;
+        }
+
+        .story-desc {
+            font-size: 14px;
+            line-height: 1.5;
+            color: #00008b;
+        }
+
+        /* 展开详情区域：新增预约按钮样式 */
+        .expand-section {
+            margin: 0;
+            border: 1px solid #b0c4de;
+            border-top: none;
+            background: #ffffff;
+        }
+
+        .expand-header {
+            display: none; /* 隐藏原展开标题，改用表格标题触发 */
+        }
+
+        .expand-content {
+            display: none;
+            padding: 20px;
+            background: #f8fcff;
+            border-top: 1px solid #b0c4de;
+            animation: fadeIn 0.4s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .expand-content.active {
+            display: block;
+        }
+
+        /* 详情表格样式 */
+        .detail-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 15px 0;
+            border-radius: 6px;
+            overflow: hidden;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+        }
+
+        .detail-table th, .detail-table td {
+            border: 1px solid #cce0f0;
+            padding: 10px 12px;
+            text-align: left;
+            vertical-align: top;
+        }
+
+        .detail-table th {
+            background: #b0e0e6;
+            font-weight: bold;
+            color: #00008b;
+            font-size: 15px;
+        }
+
+        .detail-table tr:nth-child(even) {
+            background: #f8fcff;
+        }
+
+        .detail-table tr:hover {
+            background: #e8f4fc;
+        }
+
+        .detail-title {
+            font-size: 18px;
+            font-weight: bold;
+            margin-bottom: 12px;
+            text-align: center;
+            color: #00008b;
+            padding-bottom: 8px;
+            border-bottom: 2px solid #b0e0e6;
+        }
+
+        .detail-desc {
+            margin-bottom: 12px;
+            line-height: 1.6;
+            color: #444444;
+        }
+
+        .detail-desc strong {
+            color: #00008b;
+            font-size: inherit;
+        }
+
+        /* 预约按钮样式：醒目红色，贴合模版风格 */
+        .reserve-btn {
+            display: block;
+            width: 180px;
+            height: 40px;
+            line-height: 40px;
+            background: #ff0000;
+            color: #ffffff;
+            text-align: center;
+            font-size: 16px;
+            font-weight: bold;
+            border-radius: 6px;
+            text-decoration: none;
+            margin: 20px auto 0;
+            transition: background 0.3s ease;
+            border: none;
+            cursor: pointer;
+        }
+
+        .reserve-btn:hover {
+            background: #cc0000;
+        }
+
+        /* 预约弹窗遮罩层 */
+        .reserve-modal-mask {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.6);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 9999;
+            display: none;
+        }
+
+        /* 预约弹窗内容 */
+        .reserve-modal {
+            width: 400px;
+            background: #ffffff;
+            border-radius: 8px;
+            padding: 25px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+        }
+
+        .modal-title {
+            font-size: 18px;
+            font-weight: bold;
+            color: #00008b;
+            text-align: center;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #b0e0e6;
+        }
+
+        .form-group {
+            margin-bottom: 18px;
+        }
+
+        .form-label {
+            display: block;
+            margin-bottom: 6px;
+            color: #333;
+            font-weight: 500;
+        }
+
+        .form-input {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #b0c4de;
+            border-radius: 4px;
+            font-size: 14px;
+        }
+
+        .form-input:focus {
+            outline: none;
+            border-color: #00008b;
+            box-shadow: 0 0 0 2px rgba(0, 0, 139, 0.1);
+        }
+
+        .modal-btn-group {
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+            margin-top: 20px;
+        }
+
+        .modal-btn {
+            padding: 8px 20px;
+            border-radius: 4px;
+            font-size: 15px;
+            font-weight: bold;
+            cursor: pointer;
+            border: none;
+            transition: background 0.3s ease;
+        }
+
+        .submit-btn {
+            background: #ff0000;
+            color: #ffffff;
+        }
+
+        .submit-btn:hover {
+            background: #cc0000;
+        }
+
+        .cancel-btn {
+            background: #b0c4de;
+            color: #333;
+        }
+
+        .cancel-btn:hover {
+            background: #99d6e8;
+        }
+
+        /* 成功提示 */
+        .success-tip {
+            text-align: center;
+            color: #008000;
+            font-size: 15px;
+            margin-top: 15px;
+            display: none;
+        }
+
+        /* 页脚样式 */
+        .footer {
+            background: #00008b;
+            color: #ffffff;
+            padding: 10px 15px;
+            text-align: center;
+            font-size: 14px;
+            margin-top: 0;
+            letter-spacing: 1px;
+            width: 100%;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- 顶部导航 -->
+        <header class="header">
+            <div class="logo-text">[logo]醉美汾阳·非遗传习</div>
+            <div class="nav-links">
+                <a href="#">首页</a>
+                <a href="#">工坊</a>
+                <a href="#">封坛</a>
+                <a href="#">商城</a>
+                <a href="#">故事</a>
+            </div>
+        </header>
+
+        <!-- HERO区域：第一张背景图（汾酒城夜景） -->
+        <section class="hero-area">
+            <div class="hero-text-wrap">
+                <div class="hero-top-text">◆ HERO IMAGE ◆</div>
+                <div class="hero-main-text">“一日非遗大师·亲手酿一坛自己的酒”</div>
+                <div class="hero-sub-text">立即预约 | 亲手酿造 | 大师亲授 | 作品证书可带走</div>
+                <div class="hero-tag-text">热门工坊推荐</div>
+            </div>
+        </section>
+
+        <!-- 热门工坊板块 -->
+        <table class="workshop-table">
+            <tr>
+                <td class="table-title-cell" colspan="4" id="workshop-header">热门工坊推荐</td>
+            </tr>
+            <tr>
+                <td class="table-title-cell">酿酒工坊</td>
+                <td class="table-title-cell">剪纸工坊</td>
+                <td class="table-title-cell">面塑工坊</td>
+                <td class="table-title-cell">亲子工坊</td>
+            </tr>
+            <tr>
+                <td>
+                    REN <span class="price-text">268元</span><br>
+                    大师：王xx
+                </td>
+                <td>
+                    REN <span class="price-text">128元</span><br>
+                    大师：任xx
+                </td>
+                <td>
+                    REN <span class="price-text">128元</span><br>
+                    体验+烧制
+                </td>
+                <td>
+                    REN <span class="price-text">268元</span><br>
+                    双人套餐
+                </td>
+            </tr>
+        </table>
+
+        <!-- 工坊详情展开区域：添加预约按钮 -->
+        <div class="expand-section">
+            <div class="expand-content" id="workshop-content">
+                <div class="detail-title">3.2.2 【精品产品】主题半日工坊</div>
+                <div class="detail-desc">对于时间有限的游客，提供2-3小时的单点体验：</div>
+                <table class="detail-table">
+                    <tr>
+                        <th>产品名称</th>
+                        <th>时长</th>
+                        <th>内容</th>
+                        <th>定价</th>
+                        <th>适合人群</th>
+                    </tr>
+                    <tr>
+                        <td>“我是酿酒师”半日营</td>
+                        <td>2.5h</td>
+                        <td>参观+酿酒体验+品鉴+小瓶带走</td>
+                        <td>198元</td>
+                        <td>酒文化爱好者</td>
+                    </tr>
+                    <tr>
+                        <td>“剪刀上的汾阳”剪纸课</td>
+                        <td>2h</td>
+                        <td>剪纸教学+装裱+传承人故事会</td>
+                        <td>128元</td>
+                        <td>手作爱好者、亲子</td>
+                    </tr>
+                    <tr>
+                        <td>“捏个牧童”面塑体验</td>
+                        <td>2h</td>
+                        <td>面塑教学+烧制（可选）+作品带走</td>
+                        <td>138元</td>
+                        <td>亲子、情侣</td>
+                    </tr>
+                    <tr>
+                        <td>“封坛少年”研学营</td>
+                        <td>3h</td>
+                        <td>酿酒+剪纸+封坛仪式（简版）</td>
+                        <td>258元</td>
+                        <td>中小学生团体</td>
+                    </tr>
+                </table>
+                <!-- 新增预约按钮（改为button） -->
+                <button class="reserve-btn" data-type="工坊体验">立即预约工坊体验</button>
+            </div>
+        </div>
+
+        <!-- 封坛认养板块：第二张背景图（汾酒城全景） -->
+        <div class="adopt-section">
+            <div class="adopt-bg">
+                <table class="adopt-table">
+                    <tr>
+                        <td class="table-title-cell" colspan="3" id="adopt-header">封坛认养·让时间酿酒</td>
+                    </tr>
+                    <tr>
+                        <td>
+                            初心认养<br>
+                            <span class="price-text">99/年</span><br>
+                            虚拟编号+季度照片
+                        </td>
+                        <td>
+                            珍藏认养<br>
+                            <span class="price-text">499/年</span><br>
+                            实体10斤坛+开坛钥匙
+                        </td>
+                        <td>
+                            传世认养<br>
+                            <span class="price-text">999/年</span><br>
+                            50斤坛+刻字+开坛大典
+                        </td>
+                    </tr>
+                </table>
+            </div>
+        </div>
+
+        <!-- 封坛认养详情展开区域：添加预约按钮 -->
+        <div class="expand-section">
+            <div class="expand-content" id="adopt-content">
+                <div class="detail-title">3.3.1 “我的第一坛酒”云认养计划</div>
+                <div class="detail-desc"><strong>产品逻辑：</strong>把普通的买酒行为，升级为情感投资+社交货币。让一瓶酒不再是消费品，而成为时间的见证者、家庭的记忆载体。</div>
+                <div class="detail-desc"><strong>产品形式：</strong></div>
+                <table class="detail-table">
+                    <tr>
+                        <th>档位</th>
+                        <th>价格</th>
+                        <th>权益</th>
+                        <th>亮点</th>
+                    </tr>
+                    <tr>
+                        <td>初心认养</td>
+                        <td>99元/年</td>
+                        <td>线上认养一坛酒（虚拟编号）；每季度收到酒窖照片+酿酒师傅手写的节气卡片（电子版）；年末可选购小样品鉴装</td>
+                        <td>低成本体验，培养用户粘性</td>
+                    </tr>
+                    <tr>
+                        <td>珍藏认养</td>
+                        <td>499元/年</td>
+                        <td>实体认养10斤装陶坛（可寄存酒窖）；获得“认养证书”+开坛钥匙（纪念品）；每月更新酒体变化视频；第二年可预约回访开坛仪式</td>
+                        <td>真实拥有，情感升温</td>
+                    </tr>
+                    <tr>
+                        <td>传世认养</td>
+                        <td>1999元/年</td>
+                        <td>50斤装大坛，可定制坛身刻字；专属酒窖位置，随时预约探访；每年传承人亲自录制“酒体状态报告”；第二年可举办“开坛大典”，邀请亲友参与</td>
+                        <td>家族传承，仪式感拉满</td>
+                    </tr>
+                </table>
+                
+                <div class="detail-title" style="margin-top:20px;">产品层级说明</div>
+                <div class="detail-desc">我们的产品分为三个层级，形成完整的体验-消费闭环：</div>
+                <table class="detail-table">
+                    <tr>
+                        <th>层级</th>
+                        <th>产品类型</th>
+                        <th>代表产品</th>
+                        <th>定价区间</th>
+                        <th>目标客群</th>
+                    </tr>
+                    <tr>
+                        <td>核心层</td>
+                        <td>非遗工坊体验</td>
+                        <td>“一日非遗大师”深度游</td>
+                        <td>298-598元/人</td>
+                        <td>深度体验者、亲子家庭</td>
+                    </tr>
+                    <tr>
+                        <td>延伸层</td>
+                        <td>封坛定制服务</td>
+                        <td>“我的第一坛酒”云认养</td>
+                        <td>99-1999元/年</td>
+                        <td>情感消费者、企业客户</td>
+                    </tr>
+                    <tr>
+                        <td>辅助层</td>
+                        <td>文创电商</td>
+                        <td>联名礼盒、定制剪纸</td>
+                        <td>68-398元/件</td>
+                        <td>伴手礼需求、线上用户</td>
+                    </tr>
+                </table>
+                <!-- 新增预约按钮（改为button） -->
+                <button class="reserve-btn" data-type="封坛认养">立即预约封坛认养</button>
+            </div>
+        </div>
+
+        <!-- 非遗故事板块：第三张背景图（汾酒城楼） -->
+        <div class="story-section">
+            <div class="story-bg">
+                <table class="story-table">
+                    <tr>
+                        <td class="table-title-cell" colspan="2">今日推荐·非遗故事</td>
+                    </tr>
+                    <tr>
+                        <td colspan="2">
+                            <div class="story-content-wrap">
+                                <div class="story-item">
+                                    <img src="NJ.jpg" alt="一滴酒的六十年" class="story-img">
+                                    <div class="story-desc">“一滴酒的六十年”<br>酿酒传承人的人生故事</div>
+                                </div>
+                                <div class="story-item">
+                                    <img src="JZ.jpg" alt="剪刀下的汾阳" class="story-img">
+                                    <div class="story-desc">“剪刀下的汾阳”<br>八旬剪纸老人的守艺人生</div>
+                                </div>
+                            </div>
+                        </td>
+                    </tr>
+                </table>
+            </div>
+        </div>
+
+        <!-- 联名礼盒（合并到故事板块展开，添加预约按钮） -->
+        <div class="expand-section">
+            <div class="expand-content" id="gift-content">
+                <div class="detail-title">3.4.1 联名款礼盒系列</div>
+                <table class="detail-table">
+                    <tr>
+                        <th>产品</th>
+                        <th>定价</th>
+                        <th>内容</th>
+                        <th>适用场景</th>
+                    </tr>
+                    <tr>
+                        <td>“醉美汾阳”非遗礼盒</td>
+                        <td>198元</td>
+                        <td>100ml+汾酒小酒版×1、剪纸+作品（汾阳八景之一）×1、面塑+小摆件（牧童牛）×1、牛皮纸礼盒+麻绳包装、附赠“伴手扫码礼、听非遗故事”卡片</td>
+                        <td>伴手礼、商务送礼、非遗体验纪念</td>
+                    </tr>
+                    <tr>
+                        <td>“传习手信”材料包</td>
+                        <td>88元</td>
+                        <td>剪纸红纸+刻刀+简单图案（视频教程二维码）+面塑材料包+工具、小瓶汾酒（体验用）</td>
+                        <td>体验后回家继续玩，或作为礼物送朋友</td>
+                    </tr>
+                </table>
+                <!-- 新增预约按钮（改为button） -->
+                <button class="reserve-btn" data-type="礼盒定制">立即预约礼盒定制</button>
+            </div>
+        </div>
+
+        <!-- 页脚 -->
+        <footer class="footer">
+            [footer]醉美汾阳·让文化可触摸 | 客服 | 关于我们
+        </footer>
+    </div>
+
+    <!-- 预约弹窗 -->
+    <div class="reserve-modal-mask" id="reserveModal">
+        <div class="reserve-modal">
+            <h3 class="modal-title" id="modalTitle">预约【工坊体验】</h3>
+            <form id="reserveForm">
+                <div class="form-group">
+                    <label class="form-label" for="userName">姓名：</label>
+                    <input type="text" class="form-input" id="userName" placeholder="请输入您的姓名" required>
+                </div>
+                <div class="form-group">
+                    <label class="form-label" for="userPhone">手机号：</label>
+                    <input type="tel" class="form-input" id="userPhone" placeholder="请输入您的手机号" 
+                           pattern="^1[3-9]\d{9}$" required>
+                </div>
+                <div class="modal-btn-group">
+                    <button type="button" class="modal-btn cancel-btn" id="cancelBtn">取消</button>
+                    <button type="submit" class="modal-btn submit-btn">提交预约</button>
+                </div>
+                <div class="success-tip" id="successTip">预约提交成功！我们会尽快联系您~</div>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        // 点击展开/收起详情功能
+        function initExpand(triggerId, contentId) {
+            const trigger = document.getElementById(triggerId);
+            const content = document.getElementById(contentId);
+            
+            trigger.addEventListener('click', function() {
+                // 关闭其他所有展开的内容
+                document.querySelectorAll('.expand-content').forEach(item => {
+                    if (item.id !== contentId) {
+                        item.classList.remove('active');
+                    }
+                });
+                // 切换当前内容的显示状态
+                content.classList.toggle('active');
+            });
+        }
+
+        // 初始化各个展开模块
+        initExpand('workshop-header', 'workshop-content');
+        initExpand('adopt-header', 'adopt-content');
+        // 非遗故事标题绑定礼盒详情展开
+        document.querySelector('.story-table .table-title-cell').addEventListener('click', function() {
+            document.querySelectorAll('.expand-content').forEach(item => {
+                item.classList.remove('active');
+            });
+            document.getElementById('gift-content').classList.add('active');
+        });
+
+        // 点击工坊单元格也能展开详情
+        document.querySelectorAll('.workshop-table .table-title-cell').forEach(cell => {
+            if (cell.id !== 'workshop-header') {
+                cell.addEventListener('click', function() {
+                    document.querySelectorAll('.expand-content').forEach(item => {
+                        item.classList.remove('active');
+                    });
+                    document.getElementById('workshop-content').classList.add('active');
+                });
+            }
+        });
+
+        // 预约弹窗功能
+        const modalMask = document.getElementById('reserveModal');
+        const modalTitle = document.getElementById('modalTitle');
+        const reserveForm = document.getElementById('reserveForm');
+        const cancelBtn = document.getElementById('cancelBtn');
+        const successTip = document.getElementById('successTip');
+        const reserveBtns = document.querySelectorAll('.reserve-btn');
+
+        // 点击预约按钮打开弹窗
+        reserveBtns.forEach(btn => {
+            btn.addEventListener('click', function() {
+                const reserveType = this.getAttribute('data-type');
+                modalTitle.textContent = `预约【${reserveType}】`;
+                modalMask.style.display = 'flex';
+                successTip.style.display = 'none'; // 隐藏成功提示
+                reserveForm.reset(); // 重置表单
+            });
+        });
+
+        // 关闭弹窗
+        function closeModal() {
+            modalMask.style.display = 'none';
+            successTip.style.display = 'none';
+        }
+
+        // 取消按钮关闭弹窗
+        cancelBtn.addEventListener('click', closeModal);
+
+        // 点击遮罩层关闭弹窗
+        modalMask.addEventListener('click', function(e) {
+            if (e.target === modalMask) {
+                closeModal();
+            }
+        });
+
+        // 表单提交
+        reserveForm.addEventListener('submit', function(e) {
+            e.preventDefault(); // 阻止默认提交
+            
+            // 获取表单数据
+            const userName = document.getElementById('userName').value;
+            const userPhone = document.getElementById('userPhone').value;
+            
+            // 简单验证（HTML5已做基础验证，这里可扩展后端提交逻辑）
+            if (userName && userPhone) {
+                // 模拟提交成功
+                successTip.style.display = 'block';
+                
+                // 这里可以添加AJAX提交到后端的代码
+                console.log('预约信息：', {
+                    type: modalTitle.textContent.replace('预约【', '').replace('】', ''),
+                    name: userName,
+                    phone: userPhone
+                });
+
+                // 3秒后自动关闭弹窗
+                setTimeout(closeModal, 3000);
+            }
+        });
+    </script>
+</body>
+</html>
